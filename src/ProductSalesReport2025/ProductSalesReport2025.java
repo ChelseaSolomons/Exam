@@ -1,26 +1,52 @@
 package ProductSalesReport2025;
 
-public class ProductSalesReport2025 {
+import ProductSalesReport2025.ProductSales;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-    public static void main(String[] args) {
+import static org.junit.jupiter.api.Assertions.*;
 
-        int[][] productSalesData = {
-                {300, 250},
-                {150, 200},
-                {700, 600}
+class ProductSalesTests {
+
+    private ProductSales ps;
+
+    @BeforeEach
+    void setup() {
+        // Sample valid sales data
+        int[][] sampleSales = {
+                {100, 120, 130}, // Product 1 sales
+                {90, 110, 105},  // Product 2 sales
+                {80, 95, 100}    // Product 3 sales
         };
 
-        // Pass the data to the ProductSales constructor
-        ProductSales ps = new ProductSales(productSalesData);
+        ps = new ProductSales();
+    }
 
-        System.out.println("PRODUCT SALES REPORT 2025");
-        System.out.println("----------------------------");
-        System.out.println("Total Sales: " + ps.getTotalSales());
-        System.out.println("Average Sales: " + Math.round(ps.getAverageSales()));
-        System.out.println("Maximum Sale: " + ps.getMaxSale());
-        System.out.println("Minimum Sale: " + ps.getMinSale());
-        System.out.println("Sales Over Limit: " + ps.getSalesOverLimit());
-        System.out.println("Sales Under Limit: " + ps.getSalesUnderLimit());
-        System.out.println("Products Processed: " + ps.getProductsProcessed());
+    @Test
+    void testTotalSalesForProduct() {
+        int totalProduct1 = ps.getTotalSalesForProduct(0);
+        assertEquals(350, totalProduct1); // 100+120+130=350
+    }
+
+    @Test
+    void testTotalSales() {
+        int totalSales = ps.getTotalSales();
+        assertEquals(100+120+130 + 90+110+105 + 80+95+100, totalSales);
+    }
+
+    @Test
+    void testInvalidProductIndex() {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            ps.getProductSales(5);
+        });
+        assertEquals("Invalid product index", exception.getMessage());
+    }
+
+    @Test
+    void testEmptySalesDataException() {
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new ProductSales();
+        });
+        assertEquals("Sales data cannot be empty", exception.getMessage());
     }
 }

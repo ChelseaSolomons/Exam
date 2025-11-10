@@ -1,39 +1,63 @@
+package ProductSalesReport2025;
+
 public class ProductSales {
+    private int[][] salesData;
+    private int limit = 500;
 
-    private int[][] productSales;
-    private int salesLimit = 500;
-
-    // Constructor
+    // Constructor accepting sales data
     public ProductSales() {
-        int[][] salesData = new int[0][];
         if (salesData == null || salesData.length == 0) {
             throw new IllegalArgumentException("Sales data cannot be empty");
         }
-        this.productSales = salesData;
+        this.salesData = salesData;
     }
 
-    // Total sales
-    public int getTotalSales() {
+    // Get sales for a specific product
+    public int[] getProductSales(int productIndex) {
+        if (productIndex < 0 || productIndex >= salesData.length) {
+            throw new IllegalArgumentException("Invalid product index");
+        }
+        return salesData[productIndex];
+    }
+
+    // Total sales for a product
+    public int getTotalSalesForProduct(int productIndex) {
+        int[] productSales = getProductSales(productIndex);
         int total = 0;
-        for (int[] row : productSales) {
-            for (int val : row) total += val;
+        for (int sale : productSales) {
+            total += sale;
         }
         return total;
     }
 
-    // Average sales
-    public double getAverageSales() {
+    // Overall total sales
+    public int getTotalSales() {
+        int total = 0;
+        for (int[] productSales : salesData) {
+            for (int sale : productSales) {
+                total += sale;
+            }
+        }
+        return total;
+    }
+
+    // Average sale per product
+    public float getAverageSales() {
         int total = getTotalSales();
         int count = 0;
-        for (int[] row : productSales) count += row.length;
-        return count == 0 ? 0 : (double) total / count;
+        for (int[] productSales : salesData) {
+            count += productSales.length;
+        }
+        return (float) total / count;
     }
 
     // Maximum sale
     public int getMaxSale() {
         int max = Integer.MIN_VALUE;
-        for (int[] row : productSales) {
-            for (int val : row) if (val > max) max = val;
+        for (int[] productSales : salesData) {
+            for (int sale : productSales) {
+                if (sale > max) max = sale;
+            }
         }
         return max;
     }
@@ -41,141 +65,74 @@ public class ProductSales {
     // Minimum sale
     public int getMinSale() {
         int min = Integer.MAX_VALUE;
-        for (int[] row : productSales) {
-            for (int val : row) if (val < min) min = val;
+        for (int[] productSales : salesData) {
+            for (int sale : productSales) {
+                if (sale < min) min = sale;
+            }
         }
         return min;
     }
 
-    // Count sales above limit
+    // Number of sales over limit
     public int getSalesOverLimit() {
         int count = 0;
-        for (int[] row : productSales) {
-            for (int val : row) if (val > salesLimit) count++;
+        for (int[] productSales : salesData) {
+            for (int sale : productSales) {
+                if (sale > limit) count++;
+            }
         }
         return count;
     }
 
+    // Number of sales under limit
     public int getSalesUnderLimit() {
         int count = 0;
-        for (int[] row : productSales) {
-            for (int val : row) if (val <= salesLimit) count++;
+        for (int[] productSales : salesData) {
+            for (int sale : productSales) {
+                if (sale < limit) count++;
+            }
         }
         return count;
     }
 
+    // Number of products processed
     public int getProductsProcessed() {
-        int count = 0;
-        for (int[] row : productSales) count += row.length;
-        return count;
-    }
-
-    public int[][] getProductSales() {
-        return productSales;
+        return salesData.length;
     }
 
     public String GetTotalSales() {
         return "";
     }
 
-    public float GetAverageSales() {
+    public double GetAverageSales() {
         return 0;
     }
 
-    public String GetMaxSale() {
-        return "";
-    }
-
-    public String GetMinSale() {
-        return "";
-    }
-
     public int GetSalesOverLimit() {
-        return Integer.parseInt("");
+        return 0;
     }
 
     public int GetSalesUnderLimit() {
-        return Integer.parseInt("");
+        return 0;
     }
 
     public String GetProductsProcessed() {
         return null;
     }
 
-    public float AverageSales(int[][] data) {
+    public int TotalSales(int[][] salesData) {
         return 0;
     }
 
-    public int MaxSale(int[][] data) {
+    public double AverageSales(int[][] salesData) {
         return 0;
     }
 
-    public int MinSale(int[][] data) {
+    public int MaxSale(int[][] salesData) {
+        return 0;
+    }
+
+    public int MinSale(int[][] salesData) {
         return 0;
     }
 }
-
-
-
-private int[][] productSales;
-private int salesLimit = 500;
-
-// Constructor
-
-public int GetTotalSales() {
-    int total = 0;
-    for (int[] row : productSales) {
-        for (int val : row) total += val;
-    }
-    return total;
-}
-
-public double GetAverageSales() {
-    int total = GetTotalSales();
-    int count = 0;
-    for (int[] row : productSales) count += row.length;
-    return (double) total / count;
-}
-
-public int GetMaxSale() {
-    int max = productSales[0][0];
-    for (int[] row : productSales) {
-        for (int val : row) if (val > max) max = val;
-    }
-    return max;
-}
-
-public int GetMinSale() {
-    int min = productSales[0][0];
-    for (int[] row : productSales) {
-        for (int val : row) if (val < min) min = val;
-    }
-    return min;
-}
-
-public int GetSalesOverLimit() {
-    int count = 0;
-    for (int[] row : productSales) {
-        for (int val : row) if (val > salesLimit) count++;
-    }
-    return count;
-}
-
-public int GetSalesUnderLimit() {
-    int count = 0;
-    for (int[] row : productSales) {
-        for (int val : row) if (val <= salesLimit) count++;
-    }
-    return count;
-}
-
-public int GetProductsProcessed() {
-    int count = 0;
-    for (int[] row : productSales) count += row.length;
-    return count;
-};
-
-void main() {
-}
-
-
